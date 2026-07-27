@@ -1,5 +1,10 @@
 package com.devsuperior.movieflix.dto;
 
+import com.devsuperior.movieflix.entities.Movie;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class MovieDetailsDTO {
 
     private Long id;
@@ -9,6 +14,48 @@ public class MovieDetailsDTO {
     private String imgUrl;
     private String synopsis;
     private GenreDTO genre;
+
+    private List<ReviewDTO> reviews = new ArrayList<>();
+
+    public MovieDetailsDTO() {
+    }
+
+    public MovieDetailsDTO(Long id, String title, String subTitle, Integer year, String imgUrl, String synopsis, GenreDTO genre, List<ReviewDTO> reviews) {
+        this.id = id;
+        this.title = title;
+        this.subTitle = subTitle;
+        this.year = year;
+        this.imgUrl = imgUrl;
+        this.synopsis = synopsis;
+        this.genre = genre;
+        this.reviews = reviews;
+    }
+
+    public MovieDetailsDTO(Movie entity) {
+        id = entity.getId();
+        title = entity.getTitle();
+        subTitle = entity.getSubTitle();
+        year = entity.getYear();
+        imgUrl = entity.getImgUrl();
+        synopsis = entity.getSynopsis();
+
+        // Instância e converte em DTO
+        genre = (entity.getGenre() != null) ? new GenreDTO(entity.getGenre()) : null;
+
+        if (entity.getReviews() != null) {
+            entity.getReviews().forEach(review -> {
+                this.reviews.add(new ReviewDTO(review));
+            });
+        }
+    }
+
+    public List<ReviewDTO> getReviews() {
+        return reviews;
+    }
+
+    public void setReviews(List<ReviewDTO> reviews) {
+        this.reviews = reviews;
+    }
 
     public Long getId() {
         return id;
@@ -58,11 +105,11 @@ public class MovieDetailsDTO {
         this.synopsis = synopsis;
     }
 
-	public GenreDTO getGenre() {
-		return genre;
-	}
+    public GenreDTO getGenre() {
+        return genre;
+    }
 
-	public void setGenre(GenreDTO genre) {
-		this.genre = genre;
-	}
+    public void setGenre(GenreDTO genre) {
+        this.genre = genre;
+    }
 }

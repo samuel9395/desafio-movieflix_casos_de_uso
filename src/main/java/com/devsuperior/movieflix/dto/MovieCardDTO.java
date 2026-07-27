@@ -1,5 +1,7 @@
 package com.devsuperior.movieflix.dto;
 
+import com.devsuperior.movieflix.entities.Movie;
+
 public class MovieCardDTO {
 
     private Long id;
@@ -7,6 +9,25 @@ public class MovieCardDTO {
     private String subTitle;
     private Integer year;
     private String imgUrl;
+
+    public MovieCardDTO() {
+    }
+
+    public MovieCardDTO(Long id, String title, String subTitle, Integer year, String imgUrl) {
+        this.id = id;
+        this.title = title;
+        this.subTitle = subTitle;
+        this.year = year;
+        this.imgUrl = imgUrl;
+    }
+
+    public MovieCardDTO(Movie movie) {
+        id = movie.getId();
+        title = movie.getTitle();
+        subTitle = (movie.getSubTitle() != null) ? movie.getSubTitle() : "N/A";
+        year = movie.getYear();
+        imgUrl = movie.getImgUrl();
+    }
 
     public Long getId() {
         return id;

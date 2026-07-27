@@ -2,30 +2,30 @@ package com.devsuperior.movieflix.dto;
 
 public class FieldMessageDTO {
 
-	private String fieldName;
-	private String message;
-	
-	public FieldMessageDTO() {
-	}
+    private String fieldName;
+    private String message;
 
-	public FieldMessageDTO(String fieldName, String message) {
-		this.fieldName = fieldName;
-		this.message = message;
-	}
+    public FieldMessageDTO() {
+    }
 
-	public String getFieldName() {
-		return fieldName;
-	}
+    public FieldMessageDTO(String fieldName, String message) {
+        this.fieldName = fieldName;
+        this.message = message;
+    }
 
-	public void setFieldName(String fieldName) {
-		this.fieldName = fieldName;
-	}
+    public String getFieldName() {
+        return fieldName;
+    }
 
-	public String getMessage() {
-		return message;
-	}
+    public void setFieldName(String fieldName) {
+        this.fieldName = fieldName;
+    }
 
-	public void setMessage(String message) {
-		this.message = message;
-	}
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
 }
